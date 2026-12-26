@@ -20,6 +20,12 @@ El [trabajo de Guillerblues](https://erdosproblemaday.com/submission/zjgd29) obt
 - En la demostración general, la recurrencia para el tamaño de un conjunto con sumas distintas da una desigualdad en sentido insuficiente por sí sola. La recurrencia para el logaritmo del número de sumas y una corrección aditiva cierran la comparación. La cota inferior elige como objetivo la suma completa más frecuente con inicio 2.
 - Dos revisiones adversariales con agentes de la misma familia examinaron la prueba y el certificado. La revisión de los datos comprobó también los coeficientes del mínimo común múltiplo módulo cada primo y la cuenta binomial por tramos. Sin verificación humana ni formal. No se afirma prioridad.
 
+## Auditoría y extensión a varios inicios
+
+El objetivo de esta parte es medir qué ocurre al relajar la exigencia de un solo inicio común. El primer intento contó subconjuntos de 70 aciertos entre 117 y dio una cota inferior a 10⁻⁴³ para el evento de mayoría. Se sustituyó por un argumento de intersecciones de conjuntos de aciertos, propuesto en la revisión adversarial y basado en la cota de Johnson. Con 59 coincidencias se distinguen los subconjuntos marcados y quedan a lo sumo 78 candidatos por parte no marcada. La cota final para la mayoría es menor que 3 × 10⁻⁶². El argumento y su extensión asintótica figuran en [ROBUST.md](ROBUST.md).
+
+La auditoría adicional de los dos certificados comprueba 5594 y 1607 grupos respectivamente. Compara los recuentos con enumeraciones pequeñas y exige que el verificador rechace seis certificados alterados. El caso de dos inicios cubre más patrones que el criterio de un solo inicio, pero sigue imponiendo una restricción que no existe cuando cada primo admite su propia raíz.
+
 ## Obstáculo y siguiente paso
 
 Una proporción diminuta aún permite excepciones. El máximo sobre objetivos arbitrarios no permite deducir que la fibra del objetivo específico 1 esté vacía. Para avanzar, estudiar la propagación de ausencias obligatorias de denominadores con un factor primo grande y buscar criterios que fuercen dos ausencias contiguas para todos los inicios. Comparar primero con los [rangos ya estudiados](https://erdosproblems.ai/wiki/problems/unit_fractions/E0287) y la [reducción finita propuesta](https://hexagonmath.org/pdf/2612.00039v1).

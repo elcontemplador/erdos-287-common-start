@@ -8,10 +8,11 @@
 
 Choose $A$ uniformly from the subsets of $\{0,\ldots,s\}$ containing both endpoints and missing no two consecutive integers. Equivalently, choose a uniform composition of $s$ into ones and twos. Write $F_A(n)=\sum_{i\in A}1/(n+i)$. Before drawing $A$, specify for each allowed start $n$ an arbitrary vector $z_n$ with one residue for each prime $2s<q\le3s$. Success means that **one and the same** $n$ gives $F_A(n)\equiv z_{n,q}\pmod q$ for every such $q$. Each fraction is reduced using its denominator's modular inverse.
 
-* **Finite result.** For $s=2000$ and $2\le n\le1331$, the probability of success for **any fixed prescription** is less than $1.36\cdot10^{-111}$. This strengthens the $10^{-20}$ modular upper bound in [Guillerblues, 21 December 2026](https://erdosproblemaday.com/submission/zjgd29) for exactly the same event. The number reported is an upper bound obtained by summing over starts.
+* **Majority and multiple starts.** Even if only **117 of 233 primes** must match at a single start, the probability for $s=2000$, $2\le n\le1331$ is below $3\cdot10^{-62}$. This also bounds the chance that two starts together cover every prime. [ROBUST.md](ROBUST.md) proves both statements and treats a growing number of starts for large widths.
+* **All primes.** For $s=2000$ and $2\le n\le1331$, the probability of success for **any fixed prescription** is less than $1.36\cdot10^{-111}$. This strengthens the $10^{-20}$ modular upper bound in [Guillerblues, 21 December 2026](https://erdosproblemaday.com/submission/zjgd29) for exactly the same event. The number reported is an upper bound obtained by summing over starts.
 * **General result.** For $2\le n\le\lfloor2s/3\rfloor$, the negative logarithm of the **maximum** success probability over prescriptions has order $\log S(s)$ as $s$ grows. Here $S(s)$ counts distinct rational subset sums of $1,1/2,\ldots,1/s$. The same order holds for arbitrary prescribed rational targets. See the [proof](THEOREM.md). The matching lower bound concerns a worst-case prescription, never a specified target such as 1.
 
-These claims allow dependence of the targets on the start. They do not allow choosing a different start for each prime. They give no estimate of the probability that the conjecture is true.
+These claims allow dependence of the targets on the start. The multiple-start extension limits the total number of different starts. None of the bounds estimates the probability that the conjecture is true.
 
 ## Why the modular version matters
 
@@ -36,11 +37,14 @@ From this directory, with standard Python 3.13 and Node.js (no packages or netwo
 node verify.js
 python search.py
 node verify.js
+python audit.py
 ~~~
 
 The first command checks the supplied [certificate](certificate.json). Each row stores the inclusive start limits and pairs of a prime and its cofactor list. The [generator](search.py) regenerates it greedily in 19 blocks of 70 starts. It uses trial division, modular inverses and the product formula. The [verifier](verify.js) uses a prime sieve, products with one factor removed, exhaustive subset enumeration within groups, and a separate recurrence tracking whether the previous offset was present or absent. It checks both positive and negative controls. Small integer operations in the verifier stay exact, with BigInt for large arithmetic.
 
-The checks give 727 to 808 marks per block and $U/T(2000)\approx1.358514\cdot10^{-111}$. No floating-point comparison is used for the bound.
+The all-primes checks give 727 to 808 marks per block and $U/T(2000)\approx1.358514\cdot10^{-111}$. The second file [majority.json](majority.json) uses the 59 smallest test primes in the size check and a list-size bound of 78. No floating-point comparison is used for the bounds.
+
+The [extra audit](audit.py) recomputes the coefficients after clearing the full least common multiple, counts by binomial coefficients, compares against all 2047 forced sets at widths 1 to 11, and tests six corrupted certificate variants in a temporary directory.
 
 ## Attribution and review
 

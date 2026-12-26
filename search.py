@@ -28,8 +28,10 @@ def paths(distance):
     return a
 
 
-def main():
-    q = prod(p for p in range(4001, 6001) if prime(p))
+def generate(tests, hits, filename):
+    primes = [p for p in range(4001, 6001) if prime(p)]
+    assert len(primes) == 233 and 1 <= tests <= hits <= 233
+    q = prod(primes[:tests])
     blocks = []
     total = 0
     for lo in range(2, 1332, 70):
@@ -55,14 +57,24 @@ def main():
                               for n in range(lo, hi + 1))
         blocks.append([lo, hi, groups])
         print(lo, hi, len(groups), len(marks))
-    dest = Path(__file__).with_name('certificate.json')
+    dest = Path(__file__).with_name(filename)
     dest.write_text('[\n' + ',\n'.join(json.dumps(b) for b in blocks) + '\n]\n',
                     encoding='ascii')
     print('union numerator:', total)
     print('pattern count:', paths(2000))
-    assert 10**113 * total < 136 * paths(2000)
-    print('exponent:', len(str((paths(2000) - 1) // total)) - 1)
+    overlap = tests - 1
+    excess = hits**2 - len(primes) * overlap
+    assert excess > 0
+    cap = len(primes) * (hits - overlap) // excess
+    print('list size bound:', cap)
+    num = total * cap
+    den = paths(2000)
+    print('hits required:', hits, 'exponent:', len(str((den - 1) // num)) - 1)
+    return num, den
 
 
 if __name__ == '__main__':
-    main()
+    a, b = generate(233, 233, 'certificate.json')
+    assert 10**113 * a < 136 * b
+    a, b = generate(59, 117, 'majority.json')
+    assert 10**62 * a < 3 * b
