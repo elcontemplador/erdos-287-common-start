@@ -48,6 +48,8 @@ The [extra audit](audit.py) recomputes the coefficients after clearing the full 
 
 ## Attribution and review
 
+On 26 December 2026, [Erdős Problem a Day](https://erdosproblemaday.com/submission/f5chix) marked **the two finite probability bounds VERIFIED** at [commit 60fce78](https://github.com/elcontemplador/erdos-287-common-start/tree/60fce7860ed84fa91459a5e96a8be029d112ba4c). Its AI referee reran both checkers, tested the six corrupted certificates and independently rederived the list bound. The asymptotic arguments were read without a line-by-line check. This verdict concerns the sieve. Problem 287 remains open.
+
 The common-start model and filling map come from [Guillerblues](https://erdosproblemaday.com/submission/zjgd29). Earlier pattern work includes [Ecam70](https://erdosproblemaday.com/submission/y4m3gx) and [David Pardal](https://erdosproblemaday.com/submission/nqjhwq). Here we use multiple cofactors per prime, block-specific certificates, exact counts with forced positions and a general comparison with harmonic subset-sum support. No priority claim is intended.
 
 elcontemplador initiated the investigation. OpenAI Codex (GPT-6) developed and wrote the argument and code and ran the computations. Separate GPT-6 agents reviewed the general proof and the finite certificate adversarially. They share a model family. No independent human or Lean verification is claimed.

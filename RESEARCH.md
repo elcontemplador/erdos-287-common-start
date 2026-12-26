@@ -4,6 +4,15 @@
 
 ## Estado
 
+El 26 de diciembre de 2026, [Erdős Problem a Day](https://erdosproblemaday.com/submission/f5chix)
+publicó un dictamen **VERIFIED** para las dos cotas finitas del filtro
+en la versión [60fce78](https://github.com/elcontemplador/erdos-287-common-start/tree/60fce7860ed84fa91459a5e96a8be029d112ba4c).
+La revisión con IA reprodujo los cálculos, rechazó los seis certificados
+alterados y obtuvo de nuevo el límite de 78 posibilidades en la cuenta
+de mayoría. Los argumentos asintóticos se leyeron sin una comprobación
+línea a línea. No se afirma que el filtro descarte un intervalo nuevo de
+contraejemplos.
+
 Resultado parcial sobre un filtro modular. La pregunta de si siempre hay un salto de al menos tres sigue abierta. El [enunciado formal](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/287.lean) exige denominadores enteros, estrictamente crecientes y mayores que uno. Aquí la anchura es la diferencia entre el último y el primero.
 
 ## Elección y antecedentes
